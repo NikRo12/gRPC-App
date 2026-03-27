@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS admins (
+    id        BIGSERIAL PRIMARY KEY,
+    user_id   BIGINT NOT NULL UNIQUE,
+    
+    CONSTRAINT fk_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+);
